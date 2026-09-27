@@ -3,8 +3,8 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 
 const router = express.Router();
 
-// Initialize the API with the key provided
-const genAI = new GoogleGenerativeAI("AIzaSyDkue9wfx5KzMuRDFWBUqTHsnRKgawY2Bg");
+// Initialize the API with the key from environment variables
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
 // Persona instruction
