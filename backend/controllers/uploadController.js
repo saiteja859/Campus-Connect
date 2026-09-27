@@ -49,4 +49,16 @@ const uploadPhoto = asyncHandler(async (req, res) => {
     }
 });
 
-export { uploadResume, uploadPhoto };
+const uploadFile = asyncHandler(async (req, res) => {
+    if (req.file) {
+        res.json({
+            message: 'File uploaded successfully',
+            fileUrl: `/${req.file.path}`,
+        });
+    } else {
+        res.status(400);
+        throw new Error('Please upload a file');
+    }
+});
+
+export { uploadResume, uploadPhoto, uploadFile };

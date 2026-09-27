@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom'; // <-- Import Link
-import { Briefcase, MapPin, DollarSign, Eye } from 'lucide-react';
+import { Briefcase, MapPin, DollarSign, Eye, MessageSquare } from 'lucide-react';
 
-const StudentJobCard = ({ job }) => {
+const StudentJobCard = ({ job, onOpenDiscussion }) => {
   const { _id, title, company, location, salaryRange, description } = job;
 
   return (
@@ -16,7 +16,14 @@ const StudentJobCard = ({ job }) => {
             {salaryRange && <span className="flex items-center gap-1.5"><DollarSign size={14} /> {salaryRange}</span>}
           </div>
         </div>
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 flex items-center gap-2">
+          {/* Discussion button */}
+          <button 
+            onClick={() => onOpenDiscussion(job)}
+            className="bg-purple-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-700 transition-colors flex items-center gap-2"
+          >
+            Discussion <MessageSquare size={18} />
+          </button>
           {/* Link the button to the details page */}
           <Link to={`/jobs/${_id}`} className="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2">
             View Details <Eye size={18} />

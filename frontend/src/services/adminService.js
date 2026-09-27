@@ -14,6 +14,8 @@ const getAllStudents = async () => {
   return response.data;
 };
 
+
+
 // Approve a student's registration
 const approveStudent = async (id) => {
   const response = await axiosInstance.put(`${API_URL}/students/${id}/approve`);
@@ -32,13 +34,37 @@ const getJobApplicants = async (jobId) => {
   return response.data;
 };
 
+// Get all jobs for admin (including expired)
+const getAllJobsForAdmin = async () => {
+  const response = await axiosInstance.get(`${API_URL}/jobs`);
+  return response.data;
+};
+
+// Get expired jobs only
+const getExpiredJobs = async () => {
+  const response = await axiosInstance.get(`${API_URL}/jobs/expired`);
+  return response.data;
+};
+
+// Import students
+const importStudents = async (formData) => {
+  const response = await axiosInstance.post(`${API_URL}/students/import`, formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+  return response.data;
+};
 
 const adminService = {
   getStats,
   getAllStudents,
   approveStudent,
   deleteStudent,
-  getJobApplicants, // <-- Add the new function
+  getJobApplicants,
+  getAllJobsForAdmin,
+  getExpiredJobs,
+  importStudents,
 };
 
 export default adminService;

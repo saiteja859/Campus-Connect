@@ -12,15 +12,19 @@ import studentRoutes from './routes/studentRoutes.js';
 import testRoutes from './routes/testRoutes.js';
 import path from 'path'; // <-- Add this import at the top
 import { fileURLToPath } from 'url'; // <-- Add this import at the top
+import { getPublicStats } from './controllers/adminController.js';
 
-import uploadRoutes from './routes/uploadRoutes.js'; 
+import uploadRoutes from './routes/uploadRoutes.js';
+import mailRoutes from './routes/mailRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
+import placementRoutes from './routes/placementRoutes.js'; // Import placement routes
 // Load environment variables from .env file
 dotenv.config();
 
 // Initialize the Express app
 const app = express();
 const __filename = fileURLToPath(import.meta.url); // <-- Add these two lines
-const __dirname = path.dirname(__filename); 
+const __dirname = path.dirname(__filename);
 // Connect to the MongoDB database
 connectDB();
 
@@ -28,7 +32,7 @@ connectDB();
 // This allows your frontend to make requests to this backend
 // Middleware to enable Cross-Origin Resource Sharing (CORS)
 app.use(cors({
-  origin: 'http://localhost:5173', // Allow requests from our frontend origin
+  origin: ['http://localhost:5173', 'http://localhost:5174'], // Allow requests from both common Vite ports
   credentials: true, // Allow cookies to be sent
 }));
 
@@ -42,15 +46,25 @@ app.use(cookieParser());
 app.get('/', (req, res) => {
   res.send('API is running...');
 });
-     // <-- to get the directory name
 
-app.use('/uploads', express.static(path.join(__dirname, '/uploads'))); 
+// Test route to verify mail routes are loaded
+app.get('/api/mail/test', (req, res) => {
+  res.json({ message: 'Mail routes are working!' });
+});
+
+app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
+// Public stats endpoint (no authentication required)
+app.get('/api/public/stats', getPublicStats);
+
 // Mount the authentication routes under the '/api/auth' path
 app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
 
 app.use('/api/admin', adminRoutes);
 app.use('/api/student', studentRoutes);
+app.use('/api/mail', mailRoutes);
+app.use('/api/chat', chatRoutes); // Register chat routes
+app.use('/api/placements', placementRoutes); // Register placement routes
 app.use('/test', testRoutes); // Temporary test route
 app.use('/api/uploads', uploadRoutes);
 // --- Error Handling Middleware ---

@@ -14,7 +14,7 @@ const LoginPage = () => {
   // Redirect if user is already logged in
   useEffect(() => {
     if (user) {
-      navigate('/'); // We will refine this to redirect to specific dashboards later
+      navigate('/dashboard'); // Redirect to dashboard
     }
   }, [user, navigate]);
 
@@ -25,7 +25,7 @@ const LoginPage = () => {
     setLoading(true);
     try {
       await login(email, password);
-      navigate('/'); // Redirect to home/dashboard on success
+      navigate('/dashboard'); // Redirect to dashboard on success
     } catch (err) {
       // Set a user-friendly error message
       setError(err.response?.data?.message || 'Failed to log in. Please try again.');

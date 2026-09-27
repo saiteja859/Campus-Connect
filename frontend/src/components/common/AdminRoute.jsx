@@ -10,7 +10,7 @@ const AdminRoute = () => {
   }
 
   // Check if user exists AND their role is 'admin'
-  return user && user.role === 'admin' ? <Outlet /> : <Navigate to="/" replace />;
+  return user && user.role === 'admin' ? <Outlet /> : <Navigate to="/dashboard" replace />;
 };
 
 export default AdminRoute;

@@ -28,7 +28,11 @@ const applicationSchema = new mongoose.Schema({
         cgpa: Number,
         skills: [String],
         resume: String // URL of the resume at the time of application
-    }
+    },
+    customResponses: [{
+        label: String,
+        value: mongoose.Schema.Types.Mixed // String, Number, or Array (for multiple checkboxes)
+    }]
 }, {
     timestamps: true,
 });

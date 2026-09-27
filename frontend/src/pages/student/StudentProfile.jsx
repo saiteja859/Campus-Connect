@@ -12,6 +12,9 @@ const StudentProfile = () => {
     branch: '',
     year: '',
     cgpa: '',
+    phoneNumber: '',
+    dateOfBirth: '',
+    backlogs: '',
     skills: '',
     projects: '',
     achievements: '',
@@ -34,6 +37,9 @@ const StudentProfile = () => {
           branch: data.profile.branch || '',
           year: data.profile.year || '',
           cgpa: data.profile.cgpa || '',
+          phoneNumber: data.profile.phoneNumber || '',
+          dateOfBirth: data.profile.dateOfBirth ? new Date(data.profile.dateOfBirth).toISOString().split('T')[0] : '',
+          backlogs: data.profile.backlogs !== undefined ? data.profile.backlogs : '',
           skills: (data.profile.skills || []).join(', '),
           projects: data.profile.projects || '',
           achievements: data.profile.achievements || '',
@@ -157,11 +163,19 @@ const StudentProfile = () => {
                         <label className="text-sm font-medium">Email</label>
                         <input name="email" value={profileData.email} onChange={handleChange} className="mt-1 w-full p-2 border rounded-md bg-gray-50"/>
                     </div>
+                    <div>
+                        <label className="text-sm font-medium">Phone Number</label>
+                        <input name="phoneNumber" type="tel" pattern="[0-9]{10}" title="Must be exactly 10 digits" value={profileData.phoneNumber} onChange={handleChange} className="mt-1 w-full p-2 border rounded-md bg-gray-50" placeholder="1234567890"/>
+                    </div>
+                    <div>
+                        <label className="text-sm font-medium">Date of Birth</label>
+                        <input name="dateOfBirth" type="date" value={profileData.dateOfBirth} onChange={handleChange} className="mt-1 w-full p-2 border rounded-md bg-gray-50"/>
+                    </div>
                 </div>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-sm">
                 <h2 className="text-xl font-semibold mb-4 text-gray-700">Academic Information</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
                         <label className="text-sm font-medium">Branch</label>
                         <input name="branch" value={profileData.branch} onChange={handleChange} className="mt-1 w-full p-2 border rounded-md bg-gray-50"/>
@@ -173,6 +187,10 @@ const StudentProfile = () => {
                     <div>
                         <label className="text-sm font-medium">CGPA</label>
                         <input name="cgpa" type="number" step="0.01" value={profileData.cgpa} onChange={handleChange} className="mt-1 w-full p-2 border rounded-md bg-gray-50"/>
+                    </div>
+                    <div>
+                        <label className="text-sm font-medium">Active Backlogs</label>
+                        <input name="backlogs" type="number" min="0" value={profileData.backlogs} onChange={handleChange} className="mt-1 w-full p-2 border rounded-md bg-gray-50"/>
                     </div>
                 </div>
             </div>

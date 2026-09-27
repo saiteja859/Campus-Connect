@@ -1,0 +1,51 @@
+Job: s (69587d8b32b19de35ab907ad)
+Job Custom Fields definition:
+[
+  {
+    "label": "portfolio",
+    "type": "url",
+    "required": true,
+    "options": [],
+    "_id": "69587d8b32b19de35ab907ae"
+  },
+  {
+    "label": "inter /  diploma",
+    "type": "number",
+    "required": false,
+    "options": [],
+    "_id": "69587d8b32b19de35ab907af"
+  },
+  {
+    "label": "select",
+    "type": "dropdown",
+    "required": false,
+    "options": [
+      "frontend",
+      "backend"
+    ],
+    "_id": "69587d8b32b19de35ab907b0"
+  },
+  {
+    "label": "intrested",
+    "type": "radio",
+    "required": false,
+    "options": [
+      "yes",
+      "no"
+    ],
+    "_id": "69587d8b32b19de35ab907b1"
+  }
+]
+Found 1 applications.
+
+Application 1 (69587da532b19de35ab907d8):
+App Custom Responses:
+[]
+Matching field 'portfolio':
+ - NO MATCH FOUND
+Matching field 'inter /  diploma':
+ - NO MATCH FOUND
+Matching field 'select':
+ - NO MATCH FOUND
+Matching field 'intrested':
+ - NO MATCH FOUND

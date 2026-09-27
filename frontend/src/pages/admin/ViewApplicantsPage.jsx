@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import adminService from '../../services/adminService';
+import jobService from '../../services/jobService'; // <-- Import jobService
 import DownloadModal from '../../components/specific/DownloadModal'; // <-- Import the modal
 import { Download } from 'lucide-react';
 
 const ViewApplicantsPage = () => {
   const { id } = useParams();
+  const [job, setJob] = useState(null); // <-- State for job details
   const [applicants, setApplicants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -15,10 +17,14 @@ const ViewApplicantsPage = () => {
     const fetchApplicants = async () => {
       try {
         setLoading(true);
-        const data = await adminService.getJobApplicants(id);
-        setApplicants(data);
+        const [applicantsData, jobData] = await Promise.all([
+          adminService.getJobApplicants(id),
+          jobService.getJobById(id)
+        ]);
+        setApplicants(applicantsData);
+        setJob(jobData);
       } catch (err) {
-        setError('Failed to fetch applicants.');
+        setError('Failed to fetch data.');
         console.error(err);
       } finally {
         setLoading(false);
@@ -74,6 +80,9 @@ const ViewApplicantsPage = () => {
                   <th scope="col" className="px-6 py-3">Branch</th>
                   <th scope="col" className="px-6 py-3">CGPA</th>
                   <th scope="col" className="px-6 py-3">Skills</th>
+                  {job?.customFields?.map((field, index) => (
+                    <th key={index} scope="col" className="px-6 py-3">{field.label}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -86,7 +95,17 @@ const ViewApplicantsPage = () => {
                       <td className="px-6 py-4">{app.applicationProfile.email}</td>
                       <td className="px-6 py-4">{app.applicationProfile.branch}</td>
                       <td className="px-6 py-4">{app.applicationProfile.cgpa}</td>
+                      <td className="px-6 py-4">{app.applicationProfile.cgpa}</td>
                       <td className="px-6 py-4">{app.applicationProfile.skills.join(', ')}</td>
+                      {job?.customFields?.map((field, index) => {
+                        const response = app.customResponses?.find(r => r.label === field.label);
+                        let val = response ? response.value : '-';
+                        if (Array.isArray(val)) val = val.join(', ');
+                        if (field.type === 'file' && val !== '-') {
+                          return <td key={index} className="px-6 py-4"><a href={`http://localhost:5001${val}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">View File</a></td>;
+                        }
+                        return <td key={index} className="px-6 py-4">{val}</td>;
+                      })}
                     </tr>
                   ))
                 ) : (

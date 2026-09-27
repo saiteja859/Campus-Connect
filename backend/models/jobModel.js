@@ -14,6 +14,10 @@ const commentSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    isPinned: {
+        type: Boolean,
+        default: false,
+    },
 }, {
     timestamps: true
 });
@@ -48,9 +52,18 @@ const jobSchema = new mongoose.Schema({
             required: true,
         },
     },
+    venue: {
+        type: String,
+    },
+    timing: {
+        type: String,
+    },
+    applicationDeadline: {
+        type: Date,
+    },
     status: {
         type: String,
-        enum: ['active', 'closed'],
+        enum: ['active', 'closed', 'expired'],
         default: 'active',
     },
     postedBy: {
@@ -59,6 +72,16 @@ const jobSchema = new mongoose.Schema({
         ref: 'User', // Reference to the admin who posted the job
     },
     comments: [commentSchema], // An array of comments using the schema defined above
+    customFields: [{
+        label: { type: String, required: true },
+        type: {
+            type: String,
+            required: true,
+            enum: ['text', 'number', 'email', 'url', 'dropdown', 'radio', 'checkbox', 'file', 'textarea']
+        },
+        required: { type: Boolean, default: false },
+        options: [String], // For dropdown/radio/checkbox
+    }],
 }, {
     timestamps: true,
 });

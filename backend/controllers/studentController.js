@@ -21,11 +21,37 @@ const getMyProfile = asyncHandler(async (req, res) => {
 const updateMyProfile = asyncHandler(async (req, res) => {
     const user = await User.findById(req.user._id);
     if (user) {
+        const reqPhone = req.body.phoneNumber;
+        if (reqPhone && !/^\d{10}$/.test(reqPhone)) {
+             res.status(400);
+             throw new Error('Phone number must be exactly 10 digits');
+        }
+
+        const reqBacklogs = req.body.backlogs !== undefined && req.body.backlogs !== '' ? parseInt(req.body.backlogs) : undefined;
+        if (reqBacklogs !== undefined && (isNaN(reqBacklogs) || reqBacklogs < 0)) {
+            res.status(400);
+            throw new Error('Number of backlogs must be a valid number >= 0');
+        }
+
+        let parsedDateOfBirth = undefined;
+        if (req.body.dateOfBirth) {
+            parsedDateOfBirth = new Date(req.body.dateOfBirth);
+            if (isNaN(parsedDateOfBirth.getTime())) {
+                res.status(400);
+                throw new Error('Invalid date of birth format');
+            }
+        }
+
         user.name = req.body.name || user.name;
         user.email = req.body.email || user.email;
         user.profile.branch = req.body.branch || user.profile.branch;
         user.profile.year = req.body.year || user.profile.year;
         user.profile.cgpa = req.body.cgpa || user.profile.cgpa;
+        
+        if (reqPhone !== undefined) user.profile.phoneNumber = reqPhone;
+        if (reqBacklogs !== undefined) user.profile.backlogs = reqBacklogs;
+        if (parsedDateOfBirth !== undefined) user.profile.dateOfBirth = parsedDateOfBirth;
+
         user.profile.skills = req.body.skills || user.profile.skills;
         user.profile.resume = req.body.resume || user.profile.resume;
         user.profile.projects = req.body.projects || user.profile.projects;

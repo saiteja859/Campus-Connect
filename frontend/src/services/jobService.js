@@ -15,8 +15,8 @@ const getJobById = async (id) => {
 };
 
 // Apply to a job
-const applyToJob = async (id) => {
-  const response = await axiosInstance.post(`${API_URL}/${id}/apply`);
+const applyToJob = async (id, applicationData) => {
+  const response = await axiosInstance.post(`${API_URL}/${id}/apply`, applicationData);
   return response.data;
 };
 
@@ -38,6 +38,17 @@ const updateJob = async (id, jobData) => {
   return response.data;
 };
 
+// Pin/Unpin a comment (Admin only)
+const togglePinComment = async (jobId, commentId) => {
+  const response = await axiosInstance.patch(`${API_URL}/${jobId}/comments/${commentId}/pin`);
+  return response.data;
+};
+
+// Delete a comment (Admin only)
+const deleteComment = async (jobId, commentId) => {
+  const response = await axiosInstance.delete(`${API_URL}/${jobId}/comments/${commentId}`);
+  return response.data;
+};
 
 const jobService = {
   getAllJobs,
@@ -46,6 +57,8 @@ const jobService = {
   addComment,
   createJob,
   updateJob,
+  togglePinComment,
+  deleteComment,
 };
 
 export default jobService;

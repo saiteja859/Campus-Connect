@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import jobService from '../../services/jobService';
+import adminService from '../../services/adminService';
 import JobCard from '../../components/specific/JobCard';
 import PostJobModal from '../../components/specific/PostJobModal';
+import DiscussionModal from '../../components/specific/DiscussionModal';
 import { PlusCircle } from 'lucide-react';
 
 const ManageJobs = () => {
@@ -9,13 +11,28 @@ const ManageJobs = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDiscussionModalOpen, setIsDiscussionModalOpen] = useState(false);
+  const [selectedJob, setSelectedJob] = useState(null);
   const [jobToEdit, setJobToEdit] = useState(null); // <-- State for the job being edited
 
   const fetchJobs = async () => {
     try {
       setLoading(true);
-      const data = await jobService.getAllJobs();
-      setJobs(data);
+      // Get all jobs for admin, then filter only active ones
+      const allJobs = await adminService.getAllJobsForAdmin();
+      const activeJobs = allJobs.filter(job => job.status === 'active');
+      // Fetch application counts for each job
+      const jobsWithCounts = await Promise.all(
+        activeJobs.map(async (job) => {
+          try {
+            const applicants = await adminService.getJobApplicants(job._id);
+            return { ...job, applicationsCount: applicants.length };
+          } catch (err) {
+            return { ...job, applicationsCount: 0 };
+          }
+        })
+      );
+      setJobs(jobsWithCounts);
     } catch (err) {
       setError('Failed to fetch jobs.');
     } finally {
@@ -43,14 +60,18 @@ const ManageJobs = () => {
         // This is an update
         const updatedJob = await jobService.updateJob(jobId, jobData);
         setJobs(jobs.map(j => j._id === jobId ? updatedJob : j));
+        setIsModalOpen(false);
+        return updatedJob;
       } else {
         // This is a new job
         const newJob = await jobService.createJob(jobData);
         setJobs([newJob, ...jobs]);
+        // Don't close modal yet - let email section show
+        return newJob;
       }
-      setIsModalOpen(false);
     } catch (err) {
       alert('Failed to save job.');
+      throw err;
     }
   };
 
@@ -65,6 +86,11 @@ const ManageJobs = () => {
     }
   };
 
+  const handleOpenDiscussion = (job) => {
+    setSelectedJob(job);
+    setIsDiscussionModalOpen(true);
+  };
+
   if (loading) return <div>Loading jobs...</div>;
   if (error) return <div className="text-red-500">{error}</div>;
 
@@ -75,6 +101,16 @@ const ManageJobs = () => {
         onClose={() => setIsModalOpen(false)}
         onJobPosted={handleJobPosted}
         existingJob={jobToEdit} // <-- Pass the job to edit to the modal
+      />
+      <DiscussionModal
+        isOpen={isDiscussionModalOpen}
+        onClose={() => {
+          setIsDiscussionModalOpen(false);
+          setSelectedJob(null);
+          fetchJobs(); // Refresh to get updated comments
+        }}
+        jobId={selectedJob?._id}
+        jobTitle={selectedJob?.title}
       />
       <div className="space-y-6">
         <div className="flex justify-between items-center">
@@ -99,6 +135,7 @@ const ManageJobs = () => {
                 job={job} 
                 onCloseJob={handleCloseJob}
                 onEditJob={() => handleOpenEditModal(job)} // <-- Pass the edit handler
+                onOpenDiscussion={() => handleOpenDiscussion(job)} // <-- Pass the discussion handler
               />
             ))
           ) : (

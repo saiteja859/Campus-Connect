@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { LogOut, User as UserIcon, LayoutDashboard, Briefcase, Users, UserCircle as ProfileIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, LayoutDashboard, Briefcase, Users, UserCircle as ProfileIcon, Mail, Trophy } from 'lucide-react';
 
 const Header = () => {
   const { user, logout } = useAuth();
@@ -10,7 +10,7 @@ const Header = () => {
   const handleLogout = async () => {
     try {
       await logout();
-      navigate('/login');
+      navigate('/');
     } catch (error) {
       console.error('Failed to log out', error);
     }
@@ -20,16 +20,21 @@ const Header = () => {
   const activeLinkClasses = "bg-gray-100 text-gray-900";
 
   const studentLinks = [
-    { path: '/', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
+    { path: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
     { path: '/profile', label: 'My Profile', icon: <ProfileIcon size={18} /> },
     { path: '/jobs', label: 'Browse Jobs', icon: <Briefcase size={18} /> },
+
     { path: '/applications', label: 'My Applications', icon: <Briefcase size={18} /> },
+    { path: '/placements', label: 'Results', icon: <Trophy size={18} /> }, // <-- Add this
   ];
 
   const adminLinks = [
-    { path: '/', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
+    { path: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
     { path: '/admin/students', label: 'Students', icon: <Users size={18} /> },
     { path: '/admin/jobs', label: 'Jobs', icon: <Briefcase size={18} /> },
+    { path: '/admin/jobs/past', label: 'Past Jobs', icon: <Briefcase size={18} /> },
+    { path: '/admin/placements', label: 'Results', icon: <Briefcase size={18} /> }, // <-- Add this
+    { path: '/admin/mail-history', label: 'Mail History', icon: <Mail size={18} /> },
   ];
 
   const links = user?.role === 'admin' ? adminLinks : studentLinks;
@@ -40,8 +45,8 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Left Side: Logo */}
           <div className="flex items-center">
-            <NavLink to="/" className="flex-shrink-0">
-              <span className="text-xl font-bold text-blue-600">Placement System</span>
+            <NavLink to="/dashboard" className="flex-shrink-0">
+              <span className="text-xl font-bold text-blue-600">Campus Connect</span>
             </NavLink>
           </div>
 

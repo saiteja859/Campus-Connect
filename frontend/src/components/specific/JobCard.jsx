@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, MapPin, DollarSign, Users, Edit, XCircle, Eye } from 'lucide-react';
+import { Briefcase, MapPin, DollarSign, Users, Edit, XCircle, Eye, MessageSquare } from 'lucide-react';
 
-// Receive the new 'onEditJob' prop
-const JobCard = ({ job, onCloseJob, onEditJob }) => { 
-  const { _id, title, company, location, salaryRange, eligibility, status, applicationsCount = 45 } = job;
+// Receive the new 'onEditJob' and 'onOpenDiscussion' props
+const JobCard = ({ job, onCloseJob, onEditJob, onOpenDiscussion }) => { 
+  const { _id, title, company, location, salaryRange, eligibility, status, applicationsCount = 0 } = job;
 
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4">
@@ -15,9 +15,14 @@ const JobCard = ({ job, onCloseJob, onEditJob }) => {
             {status}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
             <Link to={`/admin/jobs/${_id}/applications`} className="text-sm bg-blue-500 text-white px-3 py-1.5 rounded-md hover:bg-blue-600 transition-colors flex items-center gap-1.5"><Eye size={16}/> View Applications</Link>
-            {/* Add the onClick handler to the Edit button */}
+            <button 
+              onClick={onOpenDiscussion}
+              className="text-sm bg-purple-500 text-white px-3 py-1.5 rounded-md hover:bg-purple-600 transition-colors flex items-center gap-1.5"
+            >
+              <MessageSquare size={16}/> Discussion
+            </button>
             <button 
               onClick={onEditJob}
               className="text-sm bg-gray-200 text-gray-800 px-3 py-1.5 rounded-md hover:bg-gray-300 transition-colors flex items-center gap-1.5"

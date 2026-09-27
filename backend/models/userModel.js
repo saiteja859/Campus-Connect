@@ -25,16 +25,19 @@ const userSchema = new mongoose.Schema({
     enum: ['pending', 'approved', 'rejected'],
     default: 'pending',
   },
-   profile: {
+  profile: {
     rollNumber: { type: String },
     branch: { type: String },
     year: { type: Number },
     cgpa: { type: Number },
+    phoneNumber: { type: String },
+    dateOfBirth: { type: Date },
+    backlogs: { type: Number, default: 0 },
     skills: { type: [String], default: [] },
     projects: { type: String },
     achievements: { type: String },
     resume: { type: String },
-    photoUrl: { type: String } // <-- ADD THIS LINE
+    photoUrl: { type: String }
   }
 }, {
   timestamps: true,

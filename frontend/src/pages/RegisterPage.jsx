@@ -17,7 +17,7 @@ const RegisterPage = () => {
   // Redirect if user is already logged in
   useEffect(() => {
     if (user) {
-      navigate('/'); // Redirect to home/dashboard
+      navigate('/dashboard'); // Redirect to dashboard
     }
   }, [user, navigate]);
 

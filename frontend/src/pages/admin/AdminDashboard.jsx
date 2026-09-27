@@ -75,39 +75,39 @@ const AdminDashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Activities */}
         <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow">
-            <h2 className="text-xl font-bold text-gray-800 mb-4">Recent Activities</h2>
-            {/* Activity items will be dynamically rendered here later */}
-            <ul className="space-y-4">
-                <li className="flex items-center gap-3">
-                    <div className="bg-blue-100 p-2 rounded-full"><Users size={16} className="text-blue-600"/></div>
-                    <p>New student registered: John Doe</p>
-                </li>
-                 <li className="flex items-center gap-3">
-                    <div className="bg-green-100 p-2 rounded-full"><Briefcase size={16} className="text-green-600"/></div>
-                    <p>New job posted by TechCorp</p>
-                </li>
-            </ul>
+          <h2 className="text-xl font-bold text-gray-800 mb-4">Recent Activities</h2>
+          {/* Activity items will be dynamically rendered here later */}
+          <ul className="space-y-4">
+            <li className="flex items-center gap-3">
+              <div className="bg-blue-100 p-2 rounded-full"><Users size={16} className="text-blue-600" /></div>
+              <p>New student registered: John Doe</p>
+            </li>
+            <li className="flex items-center gap-3">
+              <div className="bg-green-100 p-2 rounded-full"><Briefcase size={16} className="text-green-600" /></div>
+              <p>New job posted by TechCorp</p>
+            </li>
+          </ul>
         </div>
 
         {/* Quick Actions */}
         <div className="bg-white p-6 rounded-xl shadow">
-             <h2 className="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
-             <div className="space-y-4">
-                <Link to="/admin/students" className="block w-full p-4 text-left bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
-                    <div className="flex items-center gap-4">
-                        <Users className="text-blue-600" size={24}/>
-                        <span className="font-semibold text-gray-800">View Students</span>
-                        <ArrowRight className="ml-auto text-gray-400" size={20}/>
-                    </div>
-                </Link>
-                <Link to="/admin/jobs" className="block w-full p-4 text-left bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
-                     <div className="flex items-center gap-4">
-                        <Briefcase className="text-green-600" size={24}/>
-                        <span className="font-semibold text-gray-800">Manage Jobs</span>
-                        <ArrowRight className="ml-auto text-gray-400" size={20}/>
-                    </div>
-                </Link>
-             </div>
+          <h2 className="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
+          <div className="space-y-4">
+            <Link to="/admin/students" className="block w-full p-4 text-left bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
+              <div className="flex items-center gap-4">
+                <Users className="text-blue-600" size={24} />
+                <span className="font-semibold text-gray-800">View Students</span>
+                <ArrowRight className="ml-auto text-gray-400" size={20} />
+              </div>
+            </Link>
+            <Link to="/admin/jobs" className="block w-full p-4 text-left bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
+              <div className="flex items-center gap-4">
+                <Briefcase className="text-green-600" size={24} />
+                <span className="font-semibold text-gray-800">Manage Jobs</span>
+                <ArrowRight className="ml-auto text-gray-400" size={20} />
+              </div>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

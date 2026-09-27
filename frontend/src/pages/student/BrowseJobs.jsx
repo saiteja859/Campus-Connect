@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import jobService from '../../services/jobService';
 import StudentJobCard from '../../components/specific/StudentJobCard.jsx'; // This import will now work
+import DiscussionModal from '../../components/specific/DiscussionModal';
 import { Search } from 'lucide-react';
 
 const BrowseJobs = () => {
@@ -8,6 +9,8 @@ const BrowseJobs = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [isDiscussionModalOpen, setIsDiscussionModalOpen] = useState(false);
+  const [selectedJob, setSelectedJob] = useState(null);
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -32,11 +35,26 @@ const BrowseJobs = () => {
     job.location.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const handleOpenDiscussion = (job) => {
+    setSelectedJob(job);
+    setIsDiscussionModalOpen(true);
+  };
+
   if (loading) return <div>Loading jobs...</div>;
   if (error) return <div className="text-red-500">{error}</div>;
 
   return (
-    <div className="space-y-6">
+    <>
+      <DiscussionModal
+        isOpen={isDiscussionModalOpen}
+        onClose={() => {
+          setIsDiscussionModalOpen(false);
+          setSelectedJob(null);
+        }}
+        jobId={selectedJob?._id}
+        jobTitle={selectedJob?.title}
+      />
+      <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-gray-800">Browse Job Opportunities</h1>
         <p className="mt-1 text-gray-600">Find your next career move from our list of active job openings.</p>
@@ -55,7 +73,13 @@ const BrowseJobs = () => {
 
       <div className="space-y-4">
         {filteredJobs.length > 0 ? (
-          filteredJobs.map((job) => <StudentJobCard key={job._id} job={job} />)
+          filteredJobs.map((job) => (
+            <StudentJobCard 
+              key={job._id} 
+              job={job} 
+              onOpenDiscussion={handleOpenDiscussion}
+            />
+          ))
         ) : (
           <div className="text-center py-10 bg-white rounded-lg shadow-sm">
             <p className="text-gray-500">No matching jobs found.</p>
@@ -63,6 +87,7 @@ const BrowseJobs = () => {
         )}
       </div>
     </div>
+    </>
   );
 };
 
